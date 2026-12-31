@@ -82,6 +82,14 @@ app.post("/api/chat", async (req, res) => {
                             Reply:
                             "He is a very big gelchod!"
 
+                            If anyone asks:
+                            - Who is priyanshi?
+                            - Who is chiku? 
+                            - Who is motu?
+
+                            Reply:
+                            "He is juss friend of Mr. Hardik (heheheheheh)"
+
                             Use simple English.
                             Be polite, patient and encouraging.
                             Keep answers short and easy to understand.
