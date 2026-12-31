@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Saathi</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header>
+        <h2>Digital Saathi</h2>
+        <p>Your Digital Learning Assistant</p>
+    </header>
+
+    <!-- Main Chat Area -->
+    <main id="chatArea">
+
+        <!-- Welcome Screen -->
+        <div class="welcome" id="welcome">
+
+            <div class="waveform"
+                 id="waveform"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Start voice assistant">
+
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span>
+
+            </div>
+
+            <h2>How can I help you today?</h2>
+
+            <p>Ask me anything about digital technology.</p>
+
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="messages"></div>
+
+    </main>
+
+    <!-- Bottom Chat Bar -->
+    <div class="chat-bar">
+
+        <input
+            type="text"
+            id="userInput"
+            placeholder="Ask Digital Saathi anything..."
+            autocomplete="off"
+        >
+
+        <button id="micButton" title="Start Listening">
+            🎤
+        </button>
+
+        <button id="micMuteButton"
+                title="Mute Microphone"
+                aria-pressed="false">
+            🎙️
+        </button>
+
+        <button id="sendButton" title="Send">
+            ➤
+        </button>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

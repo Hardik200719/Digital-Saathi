@@ -1,0 +1,348 @@
+/* General Styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #cfe1f8;
+
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+
+header {
+    background: #204e5f;
+    color: rgb(255, 255, 255);
+
+    padding: 15px 25px;
+    text-align: center;
+}
+
+header h2 {
+    margin: 0;
+}
+
+header p {
+    margin: 5px 0 0;
+    font-size: 13px;
+}
+
+/* Main Chat Area */
+
+#chatArea {
+    flex: 1;
+    overflow-y: auto;
+
+    padding: 25px 15px 110px;
+
+    width: 100%;
+    max-width: 850px;
+
+    margin: auto;
+}
+
+/* Welcome Screen */
+
+.welcome {
+    min-height: 65vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.welcome h2 {
+    color: #000000;
+    margin-top: 30px;
+}
+
+.welcome p {
+    color: #080808;
+}
+
+/* Voice Waveform */
+
+.waveform {
+    height: 140px;
+    width: 310px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    cursor: pointer;
+    outline: none;
+}
+
+.waveform span {
+    display: block;
+
+    width: 10px;
+    height: 12px;
+
+    background: #23233b;
+
+    border-radius: 10px;
+
+    transition: height 0.08s ease;
+}
+
+/* Initial Waveform Shape */
+
+.waveform span:nth-child(1),
+.waveform span:nth-child(17) {
+    height: 5px;
+}
+
+.waveform span:nth-child(2),
+.waveform span:nth-child(16) {
+    height: 12px;
+}
+
+.waveform span:nth-child(3),
+.waveform span:nth-child(15) {
+    height: 30px;
+}
+
+.waveform span:nth-child(4),
+.waveform span:nth-child(14) {
+    height: 55px;
+}
+
+.waveform span:nth-child(5),
+.waveform span:nth-child(13) {
+    height: 85px;
+}
+
+.waveform span:nth-child(6),
+.waveform span:nth-child(12) {
+    height: 65px;
+}
+
+.waveform span:nth-child(7),
+.waveform span:nth-child(11) {
+    height: 95px;
+}
+
+.waveform span:nth-child(8),
+.waveform span:nth-child(10) {
+    height: 110px;
+}
+
+.waveform span:nth-child(9) {
+    height: 125px;
+}
+
+/* Disabled Waveform */
+
+.waveform.muted {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Chat Messages */
+
+#messages {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+.message {
+    max-width: 75%;
+
+    padding: 14px 18px;
+
+    border-radius: 15px;
+
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.user-message {
+    background: #4b6b6f;
+    color: rgb(255, 255, 255);
+
+    align-self: flex-end;
+
+    border-bottom-right-radius: 3px;
+}
+
+.bot-message {
+    background: rgb(231, 220, 220);
+    color: #131313;
+
+    align-self: flex-start;
+
+    border-bottom-left-radius: 3px;
+
+    box-shadow: 0 2px 8px #00000010;
+}
+
+/* Bottom Chat Bar */
+
+.chat-bar {
+    position: fixed;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 15px;
+
+    background: rgb(255, 255, 255);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+    box-shadow: 0 -3px 15px #00000010;
+}
+
+.chat-bar input {
+    width: 100%;
+    max-width: 650px;
+
+    padding: 15px;
+
+    border: 1px solid #ff0505;
+    border-radius: 25px;
+
+    outline: none;
+
+    font-size: 15px;
+}
+
+.chat-bar input:focus {
+    border-color: #087e8b;
+}
+
+/* Buttons */
+
+.chat-bar button {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f7f7f7;
+    color: rgb(158, 76, 76);
+
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+.chat-bar button:hover {
+    background: #065f68;
+}
+
+.chat-bar button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mute Button */
+
+#micMuteButton {
+    background: #f1f1f1;
+}
+
+#micMuteButton:hover {
+    background: #fdffff;
+}
+
+#micMuteButton.is-muted {
+    background: #ffffff;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 600px) {
+
+    .message {
+        max-width: 90%;
+    }
+
+    .chat-bar {
+        padding: 10px;
+        gap: 6px;
+    }
+
+    .chat-bar button {
+        width: 42px;
+        height: 42px;
+    }
+
+    .chat-bar input {
+        min-width: 0;
+        font-size: 13px;
+    }
+
+    .waveform {
+        transform: scale(0.85);
+    }
+
+}
+
+/* ===================================
+   THINKING ANIMATION
+=================================== */
+
+.thinking-message {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    min-width: 65px;
+    padding: 15px 18px;
+}
+
+.thinking-dot {
+    width: 9px;
+    height: 9px;
+    background-color: #204e5f;
+    border-radius: 50%;
+    animation: thinkingBounce 1.2s infinite ease-in-out;
+}
+
+.thinking-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.thinking-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes thinkingBounce {
+
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    30% {
+        transform: translateY(-7px);
+        opacity: 1;
+    }
+
+}
