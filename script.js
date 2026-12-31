@@ -512,7 +512,7 @@ function sendMessage() {
 
     addMessage(question, "user");
 
-    chatbot(question, false);
+    chatbot(question, true);
 
     userInput.value = "";
 
