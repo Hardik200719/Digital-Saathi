@@ -8,7 +8,7 @@ const app = express();
 app.use(express.json());
 app.use(express.static(__dirname));
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Connect to Groq
 const ai = process.env.GROQ_API_KEY
