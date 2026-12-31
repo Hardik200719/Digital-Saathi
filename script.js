@@ -12,6 +12,18 @@ const messages = document.getElementById("messages");
 const welcome = document.getElementById("welcome");
 const chatArea = document.getElementById("chatArea");
 
+// ===================================
+// LANGUAGE SELECTION
+// ===================================
+
+const languageSelect = document.getElementById("languageSelect");
+
+let selectedLanguage = languageSelect.value;
+
+languageSelect.addEventListener("change", function () {
+    selectedLanguage = languageSelect.value;
+    console.log("Selected language:", selectedLanguage);
+});
 
 // ===================================
 // AUDIO VARIABLES
@@ -24,7 +36,6 @@ let animationFrame = null;
 
 let isListening = false;
 let isMicMuted = false;
-
 
 // ===================================
 // VOICE RECOGNITION
@@ -40,12 +51,11 @@ if (SpeechRecognition) {
 
     recognition = new SpeechRecognition();
 
-    recognition.lang = "en-IN";
+    recognition.lang = selectedLanguage;
     recognition.continuous = false;
     recognition.interimResults = false;
 
-
-    recognition.onstart = function() {
+    recognition.onstart = function () {
 
         isListening = true;
 
@@ -55,8 +65,7 @@ if (SpeechRecognition) {
 
     };
 
-
-    recognition.onresult = function(event) {
+    recognition.onresult = function (event) {
 
         if (isMicMuted) {
             return;
@@ -75,15 +84,13 @@ if (SpeechRecognition) {
 
     };
 
-
-    recognition.onerror = function(event) {
+    recognition.onerror = function (event) {
 
         console.log("Voice error:", event.error);
 
     };
 
-
-    recognition.onend = function() {
+    recognition.onend = function () {
 
         isListening = false;
 
@@ -102,7 +109,6 @@ if (SpeechRecognition) {
     console.log("Speech recognition is not supported.");
 
 }
-
 
 // ===================================
 // START OR STOP VOICE RECOGNITION
@@ -132,6 +138,8 @@ function startVoice() {
 
     try {
 
+        recognition.lang = selectedLanguage;
+
         recognition.start();
 
     } catch (error) {
@@ -142,15 +150,13 @@ function startVoice() {
 
 }
 
-
 // Connect microphone buttons
 
 micButton.addEventListener("click", startVoice);
 
 waveform.addEventListener("click", startVoice);
 
-
-waveform.addEventListener("keydown", function(event) {
+waveform.addEventListener("keydown", function (event) {
 
     if (event.key === "Enter" || event.key === " ") {
 
@@ -162,12 +168,11 @@ waveform.addEventListener("keydown", function(event) {
 
 });
 
-
 // ===================================
 // MICROPHONE MUTE BUTTON
 // ===================================
 
-micMuteButton.addEventListener("click", function() {
+micMuteButton.addEventListener("click", function () {
 
     isMicMuted = !isMicMuted;
 
@@ -212,7 +217,6 @@ micMuteButton.addEventListener("click", function() {
     }
 
 });
-
 
 // ===================================
 // REAL-TIME VOICE VISUALIZER
@@ -290,7 +294,6 @@ async function startVisualizer() {
 
 }
 
-
 // ===================================
 // STOP VOICE VISUALIZER
 // ===================================
@@ -333,7 +336,6 @@ function stopVisualizer() {
 
 }
 
-
 // ===================================
 // DISPLAY CHAT MESSAGES
 // ===================================
@@ -364,7 +366,6 @@ function addMessage(text, sender) {
 
 }
 
-
 // ===================================
 // THINKING ANIMATION
 // ===================================
@@ -387,8 +388,9 @@ function showThinking() {
 
     chatArea.scrollTop = chatArea.scrollHeight;
 
-}
+    return message;
 
+}
 
 // Remove thinking animation
 
@@ -402,19 +404,13 @@ function removeThinking(message) {
 
 }
 
-
 // ===================================
 // CHATBOT - BACKEND CONNECTION
 // ===================================
 
 async function chatbot(question, shouldSpeak = false) {
 
-    // Show thinking animation
-
-    showThinking();
-
-    const thinkingMessage =
-        messages.querySelector(".thinking-message");
+    const thinkingMessage = showThinking();
 
     try {
 
@@ -432,9 +428,7 @@ async function chatbot(question, shouldSpeak = false) {
 
         });
 
-
         const data = await response.json();
-
 
         if (!response.ok) {
 
@@ -444,18 +438,9 @@ async function chatbot(question, shouldSpeak = false) {
 
         }
 
-
-        // Remove thinking animation
-
         removeThinking(thinkingMessage);
 
-
-        // Display AI answer
-
         addMessage(data.answer, "bot");
-
-
-        // Speak only when question came from voice
 
         if (shouldSpeak) {
 
@@ -463,9 +448,7 @@ async function chatbot(question, shouldSpeak = false) {
 
         }
 
-    }
-
-    catch (error) {
+    } catch (error) {
 
         console.log("Chatbot error:", error);
 
@@ -480,7 +463,6 @@ async function chatbot(question, shouldSpeak = false) {
 
 }
 
-
 // ===================================
 // TEXT TO SPEECH
 // ===================================
@@ -491,12 +473,15 @@ function speak(text) {
 
     const speech = new SpeechSynthesisUtterance(text);
 
-    speech.lang = "en-IN";
+    speech.lang = selectedLanguage;
+
+    speech.rate = 0.9;
+
+    speech.pitch = 1;
 
     window.speechSynthesis.speak(speech);
 
 }
-
 
 // ===================================
 // SEND TYPED MESSAGE
@@ -520,19 +505,17 @@ function sendMessage() {
 
 }
 
-
 // ===================================
 // SEND BUTTON
 // ===================================
 
 sendButton.addEventListener("click", sendMessage);
 
-
 // ===================================
 // ENTER KEY TO SEND MESSAGE
 // ===================================
 
-userInput.addEventListener("keydown", function(event) {
+userInput.addEventListener("keydown", function (event) {
 
     if (event.key === "Enter") {
 
